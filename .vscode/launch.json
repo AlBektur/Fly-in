@@ -1,0 +1,71 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "args": ["${command:pickArgs}"],
+            "justMyCode": true
+        },
+        {
+            "name": "Debug: Project Entry Point",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/${input:projectEntryPoint}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "args": ["${command:pickArgs}"],
+            "justMyCode": true,
+            "subProcess": true
+        },
+        {
+            "name": "Debug: Project Module",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "${input:projectModule}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": true,
+            "subProcess": true
+        },
+        {
+            "name": "Debug: Unit Tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "unittest",
+            "args": ["discover", "-s", "tests", "-v"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": true
+        },
+        {
+            "name": "Attach: Running Python",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "localhost",
+                "port": 5678
+            },
+            "justMyCode": false
+        }
+    ],
+    "inputs": [
+        {
+            "id": "projectEntryPoint",
+            "type": "promptString",
+            "description": "Python entry point relative to the workspace (for example: py_hidenp.py or src/main.py)",
+            "default": "py_hidenp.py"
+        },
+        {
+            "id": "projectModule",
+            "type": "promptString",
+            "description": "Python module to launch (for example: package.__main__)",
+            "default": "package.__main__"
+        }
+    ]
+}
