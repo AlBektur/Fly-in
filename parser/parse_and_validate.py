@@ -1,6 +1,7 @@
 from typing import List, Dict
 import sys
 from utils.errors import ParseError
+import re
 
 class MapFileParser():
     def read_file(self) -> List[str]:
@@ -61,7 +62,7 @@ class MapFileParser():
             }
         }
 
-        for value in enumerate(content):
+        for value in content:
             if value.startswith('start_hub:') and dup_flag is False:
                 start_hub_line = value
             elif value.startswith('start_hub:') and dup_flag is True:
@@ -69,7 +70,9 @@ class MapFileParser():
         if not start_hub_line:
             raise ParseError("start_hub value not given o given incorrectly")
         
-        
+        # print(start_hub_line)
+
+
 
 
         return zone
@@ -84,5 +87,6 @@ if __name__ == "__main__":
     parser = MapFileParser()
 
     content = parser.read_file()
-    print(f"nb_drones: {parser.nb_drones(content)}")
+    parser.nb_drones(content)
+    parser.def_zones(content)
     # print(content)
