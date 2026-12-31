@@ -2,8 +2,11 @@
 install:
 	uv sync
 
+activate:
+	. .venv/bin/activate
+
 run:
-	uv run game
+	uv run parse
 
 debug:
 	echo "fuck off"
@@ -14,4 +17,4 @@ lint:
 clean:
 	rm -rf __pycache__ */__pycache__ .mypy_cache
 
-.PHONY: install run debug lint
+.PHONY: install run debug lint activate
